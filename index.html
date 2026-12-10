@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ryasabi 公式サイト</title>
+<meta name="description" content="美少女ゲームブランド「ryasabi」公式サイト。記録は、受け渡すためにある。">
+<style>
+  :root {
+    --pink: #f28bb4;
+    --pink-d: #d9578b;
+    --blue: #5ea9dd;
+    --sky: #eaf5fd;
+    --ink: #3d3a44;
+    --sub: #8b8698;
+    --gold: #e8a93d;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
+    font-size: 15px; line-height: 1.8;
+    background:
+      radial-gradient(circle at 12% 20%, rgba(242,139,180,0.14) 0 90px, transparent 91px),
+      radial-gradient(circle at 88% 8%, rgba(94,169,221,0.16) 0 120px, transparent 121px),
+      radial-gradient(circle at 80% 92%, rgba(242,139,180,0.10) 0 100px, transparent 101px),
+      linear-gradient(180deg, #fdf3f8 0%, #eef6fd 55%, #fdf8ee 100%);
+    min-height: 100vh;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 14px 60px; }
+
+  header { text-align: center; padding: 34px 0 6px; }
+  .brand-en { font-size: 11px; letter-spacing: 0.5em; color: var(--pink-d); font-weight: 700; }
+  .logo {
+    font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+    font-size: 56px; font-weight: 700; letter-spacing: 0.1em; margin: 2px 0 0; line-height: 1.2;
+    color: var(--ink);
+    text-shadow: 2px 2px 0 #fff, 4px 4px 0 rgba(242,139,180,0.35);
+  }
+  .catch { color: var(--sub); font-size: 13px; margin-top: 6px; letter-spacing: 0.08em; }
+  .age {
+    display: inline-block; margin-top: 12px; border: 2px solid var(--pink-d); color: var(--pink-d);
+    border-radius: 6px; padding: 1px 12px; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; background: #fff;
+  }
+  .founded {
+    display: inline-block; margin-top: 12px; margin-left: 8px; border: 2px solid var(--blue); color: #2f7ab3;
+    border-radius: 6px; padding: 1px 12px; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; background: #fff;
+  }
+  nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 20px 0 26px; }
+  nav a {
+    background: linear-gradient(180deg, #fff, #ffeef5); border: 1px solid var(--pink);
+    color: var(--pink-d); border-radius: 999px; padding: 5px 18px; font-weight: 700; font-size: 13px;
+    text-decoration: none; box-shadow: 0 2px 0 rgba(217,87,139,0.35);
+  }
+  nav a.b { background: linear-gradient(180deg, #fff, #e8f3fd); border-color: var(--blue); color: #2f7ab3; box-shadow: 0 2px 0 rgba(47,122,179,0.3); }
+
+  .keyvisual {
+    position: relative; border-radius: 16px; overflow: hidden; margin-bottom: 22px;
+    border: 1px solid #f3d3e2; box-shadow: 0 6px 20px rgba(180,120,150,0.22);
+  }
+  .keyvisual img { display: block; width: 100%; height: auto; }
+  .keyvisual .kv-copy {
+    position: absolute; left: 26px; bottom: 22px; max-width: 75%;
+    font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+    color: #fff; text-shadow: 0 2px 10px rgba(60,40,80,0.65), 0 0 26px rgba(60,40,80,0.4);
+  }
+  .keyvisual .kv-copy .kv-title { font-size: clamp(26px, 5.5vw, 44px); font-weight: 700; letter-spacing: 0.14em; line-height: 1.3; }
+  .keyvisual .kv-copy .kv-main { font-size: clamp(15px, 3vw, 20px); letter-spacing: 0.12em; margin-top: 4px; }
+  .keyvisual .kv-copy .kv-sub { font-size: 12px; letter-spacing: 0.3em; margin-top: 8px; opacity: 0.95; }
+
+  .box {
+    background: rgba(255,255,255,0.92); border: 1px solid #f3d3e2; border-radius: 14px;
+    box-shadow: 0 3px 10px rgba(180,120,150,0.12); padding: 22px 24px; margin-bottom: 22px;
+  }
+  h2 {
+    font-size: 17px; margin: 0 0 14px; letter-spacing: 0.1em; color: var(--pink-d);
+    border-bottom: 2px dotted #f3b9d2; padding-bottom: 6px;
+  }
+  h2 .en { font-size: 10px; color: var(--sub); letter-spacing: 0.3em; margin-left: 8px; }
+  h2.blue { color: #2f7ab3; border-bottom-color: #bcd9f2; }
+
+  .story {
+    text-align: center; font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+    font-size: 16.5px; line-height: 2.2; padding: 8px 10px 4px;
+  }
+  .story-img { width: 100%; border-radius: 12px; display: block; margin-top: 18px; }
+
+  .chars { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+  .chara {
+    flex: 1; min-width: 250px; max-width: 420px; border: 1px solid #f3d3e2; border-radius: 12px; padding: 18px;
+    background: linear-gradient(180deg, #fff, #fdf3f8); text-align: center;
+  }
+  .chara img.standing { width: auto; height: 350px; max-width: 100%; }
+  .chara .nm { font-size: 21px; font-weight: 700; font-family: "Hiragino Mincho ProN", serif; margin-top: 6px; }
+  .chara .cv { font-size: 12px; color: var(--sub); }
+  .chara .role { display: inline-block; font-size: 11px; font-weight: 700; color: #fff; background: var(--pink); border-radius: 999px; padding: 0 12px; margin: 8px 0; }
+  .chara .quote { font-family: "Hiragino Mincho ProN", serif; font-size: 14.5px; color: var(--pink-d); margin: 4px 0 10px; }
+  .chara table { margin: 0 auto; border-collapse: collapse; font-size: 13px; text-align: left; }
+  .chara th { color: var(--sub); font-weight: 700; padding: 2px 12px 2px 0; white-space: nowrap; }
+  .chara td { padding: 2px 0; }
+
+  .product { display: flex; gap: 22px; flex-wrap: wrap; }
+  .package-img { width: 300px; max-width: 100%; flex: none; position: relative; }
+  .package-img img { width: 100%; border-radius: 10px; display: block; box-shadow: 0 6px 16px rgba(60,70,100,0.35); }
+  .package-img .stamp {
+    position: absolute; right: 12px; bottom: 12px; border: 2px solid #ff7a5c; color: #ff7a5c;
+    border-radius: 4px; padding: 0 8px; font-weight: 700; letter-spacing: 0.3em; transform: rotate(-8deg); background: rgba(0,0,0,0.45);
+  }
+  .spec { border-collapse: collapse; font-size: 13.5px; flex: 1; min-width: 260px; }
+  .spec th { text-align: left; color: var(--pink-d); font-weight: 700; padding: 5px 12px 5px 0; white-space: nowrap; vertical-align: top; }
+  .spec td { padding: 5px 0; border-bottom: 1px dotted #eee2ea; }
+  .buy {
+    display: inline-block; margin-top: 14px; background: linear-gradient(180deg, var(--pink), var(--pink-d));
+    color: #fff !important; font-weight: 700; border-radius: 999px; padding: 7px 26px; text-decoration: none;
+    box-shadow: 0 3px 0 #b03a6d;
+  }
+
+  .sd-strip { display: block; margin: 0 auto 20px; width: 100%; max-width: 540px; }
+  .lineup { display: flex; gap: 14px; flex-wrap: wrap; }
+  .card {
+    flex: 1; min-width: 240px; border: 1px solid #f3d3e2; border-radius: 12px; padding: 16px 18px;
+    background: linear-gradient(180deg, #fff, #fdf3f8); position: relative;
+  }
+  .card.b { border-color: #cfe4f6; background: linear-gradient(180deg, #fff, #eef6fd); }
+  .card img.kv { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; display: block; margin-bottom: 12px; }
+  .card .teaser {
+    width: 100%; aspect-ratio: 16 / 9; border-radius: 8px; margin-bottom: 12px;
+    background: radial-gradient(circle at 50% 38%, #4a4460 0 18%, transparent 19%), linear-gradient(180deg, #2b2740, #17142a);
+    display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 2px;
+    color: #cfc8e8; font-family: "Hiragino Mincho ProN", serif; letter-spacing: 0.3em;
+  }
+  .card .teaser .qm { font-size: 30px; }
+  .card .teaser .soon { font-size: 11px; letter-spacing: 0.42em; }
+  .card .no { font-size: 10px; letter-spacing: 0.3em; color: var(--sub); font-weight: 700; }
+  .card .ttl { font-size: 17px; font-weight: 700; font-family: "Hiragino Mincho ProN", serif; margin: 2px 0 4px; }
+  .card .genre { font-size: 12px; color: var(--sub); }
+  .card p { margin: 8px 0 0; font-size: 13px; }
+  .status {
+    display: inline-block; font-size: 11px; font-weight: 700; border-radius: 4px; padding: 0 9px; margin-top: 10px;
+    border: 2px solid var(--pink-d); color: var(--pink-d); background: #fff; letter-spacing: 0.12em;
+  }
+  .status.dev { border-color: var(--gold); color: #b57e1e; }
+  .status.plan { border-color: var(--sub); color: var(--sub); }
+  .status.proto { border-color: #2f7ab3; color: #2f7ab3; }
+
+  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .gallery figure { margin: 0; }
+  .gallery img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 10px; display: block; }
+  .gallery figcaption { font-size: 12px; color: var(--sub); text-align: center; margin-top: 5px; letter-spacing: 0.06em; }
+
+  .news { list-style: none; margin: 0; padding: 0; }
+  .news li { padding: 7px 2px; border-bottom: 1px dotted #e5dce4; display: flex; gap: 14px; }
+  .news li:last-child { border-bottom: none; }
+  .news .date { color: var(--blue); font-weight: 700; white-space: nowrap; font-size: 13px; padding-top: 2px; }
+  .tag { font-size: 10px; font-weight: 700; color: #fff; background: var(--pink); border-radius: 4px; padding: 1px 7px; margin-right: 8px; vertical-align: 2px; }
+  .tag.blue { background: var(--blue); }
+  .tag.gold { background: var(--gold); }
+
+  .support-flex { display: flex; gap: 20px; flex-wrap: wrap; align-items: flex-start; }
+  .support-flex img { width: 128px; flex: none; }
+  .faq { margin: 0; flex: 1; min-width: 260px; }
+  .faq dt { font-weight: 700; font-size: 14px; margin-top: 12px; }
+  .faq dt:first-child { margin-top: 0; }
+  .faq dt::before { content: "Q. "; color: var(--pink-d); }
+  .faq dd { margin: 2px 0 0 0; font-size: 13.5px; }
+  .faq dd::before { content: "A. "; color: #2f7ab3; font-weight: 700; }
+
+  footer { text-align: center; color: var(--sub); font-size: 12px; margin-top: 8px; line-height: 1.9; }
+  footer a { color: var(--sub); margin: 0 10px; }
+  a { color: var(--pink-d); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand-en">BISHOUJO GAME BRAND — OFFICIAL SITE</div>
+    <div class="logo">ryasabi</div>
+    <div class="catch">― 記録と文化の受け渡しを描く、美少女ゲームブランド ―</div>
+    <div><span class="age">全年齢対象</span><span class="founded">鋭意製作中</span></div>
+    <nav>
+      <a href="#story">ストーリー</a>
+      <a href="#character" class="b">キャラクター</a>
+      <a href="#product">製品情報</a>
+      <a href="#lineup" class="b">ラインナップ</a>
+      <a href="#gallery">ギャラリー</a>
+      <a href="#news" class="b">新着情報</a>
+      <a href="#support">サポート</a>
+    </nav>
+  </header>
+
+  <div class="keyvisual">
+    <img src="key-visual.webp" alt="『冬空の記録簿』キービジュアル：雪と桜の舞う校門前に立つ、黒ロングヘアのヒロイン">
+    <div class="kv-copy">
+      <div class="kv-title">冬空の記録簿</div>
+      <div class="kv-main">記録は、受け渡すためにある。</div>
+      <div class="kv-sub">NOW IN DEVELOPMENT</div>
+    </div>
+  </div>
+
+  <div class="box" id="story">
+    <h2>ストーリー<span class="en">STORY</span></h2>
+    <div class="story">
+      卒業とともに消えていく、共同体の記憶。<br>
+      夜の資料室で一冊の記録簿を守る少女と、<br>
+      その受け渡しを託された転校生の、ひと冬の物語。
+    </div>
+    <img class="story-img" src="event-cg.webp" alt="イベントCG：夜の資料室で記録簿を抱えるヒロイン">
+  </div>
+
+  <div class="box" id="character">
+    <h2 class="blue">キャラクター<span class="en">CHARACTER</span></h2>
+    <div class="chars">
+      <div class="chara">
+        <img class="standing" src="heroine-standing.webp" alt="メインヒロイン立ち絵">
+        <div class="nm">？？？</div>
+        <div class="cv">CV：未定</div>
+        <div><span class="role">メインヒロイン</span></div>
+        <div class="quote">「記録は、受け渡すためにあるんですよ？」</div>
+        <table>
+          <tr><th>髪型</th><td>黒ロングヘア</td></tr>
+          <tr><th>衣装</th><td>冬服と水色のマフラー</td></tr>
+          <tr><th>所属</th><td>資料室（非公認）</td></tr>
+          <tr><th>名前</th><td>続報をお待ちください</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="box" id="product">
+    <h2>製品情報<span class="en">PRODUCT</span></h2>
+    <div class="product">
+      <div class="package-img">
+        <img src="kv-audit-first.webp" alt="『書庫の監査官』キービジュアル：書庫で虫眼鏡と書類を手にする眼鏡のヒロイン">
+        <div class="stamp">監査済</div>
+      </div>
+      <div>
+        <table class="spec">
+          <tr><th>タイトル</th><td>書庫の監査官（処女作）</td></tr>
+          <tr><th>ジャンル</th><td>書庫ミステリーADV</td></tr>
+          <tr><th>発売日</th><td>2026年12月9日</td></tr>
+          <tr><th>価格</th><td>8,800円（税込）</td></tr>
+          <tr><th>原画</th><td>？？？</td></tr>
+          <tr><th>シナリオ</th><td>？？？</td></tr>
+          <tr><th>あらすじ</th><td>閉架書庫に眠る、誰も読んでいないはずの記録。眼鏡の監査官とともに、全文を読み、精査し、判定する。スター数と包装に惑わされるな。</td></tr>
+        </table>
+        <a class="buy" href="#support">体験版ダウンロード</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="box" id="lineup">
+    <h2 class="blue">ラインナップ<span class="en">LINEUP</span></h2>
+    <img class="sd-strip" src="sd-trio.webp" alt="各タイトルのヒロインSD集合">
+    <div class="lineup">
+      <div class="card">
+        <img class="kv" src="kv-houkago-sensen.webp" alt="『夕焼けフロントライン』キービジュアル" style="object-position:72% center;">
+        <div class="no">RYASABI WORKS 02</div>
+        <div class="ttl">夕焼けフロントライン</div>
+        <div class="genre">学園×戦線ADV</div>
+        <p>夕日の校庭で旗を掲げる少女たちの、放課後の攻防。</p>
+        <span class="status dev">開発中</span>
+      </div>
+      <div class="card b">
+        <img class="kv" src="kv-circle-unei.webp" alt="『部室日和』キービジュアル">
+        <div class="no">RYASABI WORKS 03</div>
+        <div class="ttl">部室日和</div>
+        <div class="genre">サークル運営SLG</div>
+        <p>段ボールとポスターに囲まれた部室から始まる、1年間の運営記録。</p>
+        <span class="status proto">体験版公開中</span>
+      </div>
+      <div class="card">
+        <img class="kv" src="kv-micronation.webp" alt="『ベランダ共和国』キービジュアル">
+        <div class="no">RYASABI WORKS 04</div>
+        <div class="ttl">ベランダ共和国</div>
+        <div class="genre">領土拡張SLG</div>
+        <p>ベランダを併合し、区役所に外交文書を送る大統領の物語。</p>
+        <span class="status plan">企画段階</span>
+      </div>
+      <div class="card b">
+        <div class="teaser"><div class="qm">？？？</div><div class="soon">COMING SOON</div></div>
+        <div class="no">RYASABI WORKS 05</div>
+        <div class="ttl">次回作</div>
+        <div class="genre">ジャンル未定</div>
+        <p>鋭意検討中。</p>
+        <span class="status plan">発売日未定</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="box" id="gallery">
+    <h2>ギャラリー<span class="en">GALLERY</span></h2>
+    <div class="gallery">
+      <figure><img src="key-visual.webp" alt="冬空の記録簿"><figcaption>冬空の記録簿</figcaption></figure>
+      <figure><img src="event-cg.webp" alt="イベントCG：夜の資料室"><figcaption>イベントCG「夜の資料室」</figcaption></figure>
+      <figure><img src="kv-audit-first.webp" alt="書庫の監査官"><figcaption>書庫の監査官</figcaption></figure>
+      <figure><img src="kv-houkago-sensen.webp" alt="夕焼けフロントライン" style="object-position:72% center;"><figcaption>夕焼けフロントライン</figcaption></figure>
+      <figure><img src="kv-circle-unei.webp" alt="部室日和"><figcaption>部室日和</figcaption></figure>
+      <figure><img src="kv-micronation.webp" alt="ベランダ共和国"><figcaption>ベランダ共和国</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="box" id="news">
+    <h2 class="blue">新着情報<span class="en">NEWS</span></h2>
+    <ul class="news">
+      <li><span class="date">2026.12.11</span><span><span class="tag">新作</span>『冬空の記録簿』キービジュアルを公開しました。</span></li>
+      <li><span class="date">2026.12.09</span><span><span class="tag">製品</span>処女作『書庫の監査官』発売中です。</span></li>
+      <li><span class="date">2026.12.09</span><span><span class="tag blue">サイト</span>公式サイトを開設しました。</span></li>
+    </ul>
+  </div>
+
+  <div class="box" id="support">
+    <h2>サポート<span class="en">SUPPORT</span></h2>
+    <div class="support-flex">
+      <img src="sd-heroine.webp" alt="サポート担当（SD）">
+      <dl class="faq">
+        <dt>『冬空の記録簿』の発売日はいつですか</dt>
+        <dd>未定です。続報をお待ちください</dd>
+        <dt>体験版はありますか</dt>
+        <dd>準備中です。公開時は新着情報でお知らせします</dd>
+        <dt>ヒロインの名前を教えてください</dt>
+        <dd>続報をお待ちください</dd>
+      </dl>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 ryasabi — 本サイトに18禁要素はありません。年齢確認もありません。<br>
+    ※当ブランドは架空の美少女ゲームメーカーです。掲載タイトルはすべてフィクションです。<br>
+    <a href="https://github.com/ryasabi">GitHub</a><a href="https://zenn.dev/ryasabi">Zenn</a><span>Discord: ryasabi</span>
+  </footer>
+
+</div>
+</body>
+</html>
